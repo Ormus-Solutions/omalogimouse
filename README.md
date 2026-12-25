@@ -103,9 +103,11 @@ shell string. Nothing elevates privileges.
 - `/usr/bin/python3 -I mx.py` — isolated interpreter, HID++ status/settings/binds
 - `/usr/bin/timeout` — 8s on status/actions, 6h on the diverted-key listener
 - `/usr/bin/hyprctl` — devices, reload, and configerrors after an acceleration
-  toggle; output is time- and byte-capped
-- `/usr/bin/omarchy` and `/usr/bin/omarchy-shell` — only for Keybinds actions
-  you pick (menu, volume, Exposé, play/pause)
+  toggle (output is time- and byte-capped), and `dispatch` for the workspace
+  Keybinds actions you pick
+- `/usr/bin/omarchy-menu`, `/usr/bin/omarchy-audio-output-volume` and
+  `/usr/bin/omarchy-shell` — only for Keybinds actions you pick (menu, volume,
+  Exposé, play/pause)
 - `/usr/bin/omarchy-capture-screenshot region` — only for the Screenshot region
   Keybinds action
 - Optional `~/.local/bin/screenshot-region-clipboard` if it is a user-owned
