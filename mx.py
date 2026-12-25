@@ -1215,7 +1215,6 @@ def main(argv: list[str]) -> None:
         )
     action = args[0]
     try:
-        require_logitech_receiver()
         if action == "status":
             cmd_status(serial)
         elif action == "set":
@@ -1251,11 +1250,6 @@ def main(argv: list[str]) -> None:
             or "logitech_receiver" in text
         ):
             fail(MISSING_SOLAAR)
-        logger.exception("mx helper failed")
-        fail(str(exc))
-    except OSError as exc:
-        if getattr(exc, "errno", None) == errno.EACCES:
-            fail(HIDRAW_DENIED)
         logger.exception("mx helper failed")
         fail(str(exc))
     except Exception as occ:
