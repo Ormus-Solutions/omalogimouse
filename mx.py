@@ -542,16 +542,20 @@ def pick_mouse(devices: list[Any], serial: str | None = None) -> Any | None:
     members = family_members(devices)
     if not members:
         return None
+    # Ping before matching: a Bluetooth handle has no serial until it answers,
+    # and the same mouse paired over both a receiver and Bluetooth reports one
+    # serial twice, so rank the matches instead of taking the first.
+    pinged = {id(dev): bool(dev.ping()) for dev in members}
     if serial:
         wanted = serial.lower()
-        for dev in members:
-            if device_serial(dev).lower() == wanted:
-                return dev
+        matches = [dev for dev in members if device_serial(dev).lower() == wanted]
+        if matches:
+            members = matches
 
     ranked: list[tuple[int, int, str, Any]] = []
     for dev in members:
         label = family_label(dev) or ""
-        online = 1 if dev.ping() else 0
+        online = 1 if pinged[id(dev)] else 0
         gen = generation_of(label)
         gen_rank = {"4": 4, "3s": 3, "3": 2, "2s": 1, "1": 0}.get(gen, 0)
         ranked.append((online, gen_rank, label, dev))
