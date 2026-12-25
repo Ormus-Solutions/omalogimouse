@@ -402,7 +402,6 @@ def verified_user_exec(name: str) -> VerifiedExec | None:
 
 try:
     HYPRCTL = VerifiedExec("/usr/bin/hyprctl", owner=0)
-    OMARCHY = VerifiedExec("/usr/bin/omarchy", owner=0)
     OMARCHY_SHELL = VerifiedExec("/usr/bin/omarchy-shell", owner=0)
     # The omarchy dispatcher resolves subcommands from its own directory, which
     # is /proc/self/fd under VerifiedExec, so call the route binaries directly.
